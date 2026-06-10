@@ -24,7 +24,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('mahasiswa/', include('mahasiswa.urls')),
     path('accounts/', include('accounts.urls')),
-    path('', RedirectView.as_view(url='daftar/')),
+    path('', RedirectView.as_view(url='/mahasiswa/daftar/')),
 ]
 
 # Serve static files in development

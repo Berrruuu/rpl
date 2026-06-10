@@ -1,0 +1,21 @@
+{% extends 'mahasiswa/base.html' %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-heading">
+    <h2>{{ judul }}</h2>
+    <p>Lengkapi data mahasiswa dengan benar lalu klik "{{ aksi }}".</p>
+  </div>
+
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions">
+        <button type="submit" class="btn">{{ aksi }}</button>
+        <a href="{% url 'daftar_mahasiswa' %}" class="btn-secondary">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

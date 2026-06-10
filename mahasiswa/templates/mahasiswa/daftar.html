@@ -1,23 +1,51 @@
-{% extends 'mahasiswa/base.html' %} {% load static %} {% block content %}
-<h2>Daftar Mahasiswa</h2>
-<table border="1">
-  <tr>
-    <th>NIM</th>
-    <th>Nama</th>
-    <th>Program Studi</th>
-    <th>Angkatan</th> 
-  </tr>
-  {% for mhs in mahasiswas %}
-  <tr>
-    <td>{{ mhs.nim }}</td>
-    <td>{{ mhs.nama }}</td>
-    <td>{{ mhs.programstudi }}</td>
-    <td>{{ mhs.angkatan }}</td> 
-  </tr>
-  {% empty %}
-  <tr>
-    <td colspan="3">Belum ada data.</td>
-  </tr>
-  {% endfor %}
-</table>
+﻿{% extends 'mahasiswa/base.html' %}
+{% load static %}
+{% block title %}Daftar Mahasiswa{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-heading">
+    <h2>Daftar Mahasiswa</h2>
+  </div>
+
+  <div class="card">
+    <div class="table-toolbar">
+      <div>
+        <p>Kelola data mahasiswa dengan cepat dan mudah.</p>
+      </div>
+      <a href="{% url 'tambah_mahasiswa' %}" class="btn">Tambah Mahasiswa Baru</a>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+        <tr>
+          <th>NIM</th>
+          <th>Nama</th>
+          <th>Program Studi</th>
+          <th>Angkatan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mhs in mahasiswas %}
+          <tr>
+            <td>{{ mhs.nim }}</td>
+            <td>{{ mhs.nama }}</td>
+            <td>{{ mhs.programstudi }}</td>
+            <td>{{ mhs.angkatan }}</td>
+            <td class="table-actions">
+              <a href="{% url 'edit_mahasiswa' mhs.pk %}">Edit</a>
+              <a href="{% url 'hapus_mahasiswa' mhs.pk %}">Hapus</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5">Belum ada data.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
 {% endblock %}
