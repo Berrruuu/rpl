@@ -3,6 +3,7 @@ from urllib import request
 from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Mahasiswa
+from django.contrib.auth.decorators import login_required
 
 
 
@@ -19,6 +20,9 @@ def index_template(request):
     }
     return render(request, 'mahasiswa/index.html', context)
 
+@login_required(login_url='/accounts/login/')
 def daftar_mahasiswa(request):
     mahasiswas = Mahasiswa.objects.all()
     return render(request, 'mahasiswa/daftar.html', {'mahasiswas': mahasiswas})
+
+

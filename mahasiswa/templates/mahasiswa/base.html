@@ -9,7 +9,19 @@
 </head>
 <body>
     <header>
-        <h1>Lab RPL - Kelas Praktikum</h1>
+        <div class="site-header">
+            <h1>Lab RPL - Kelas Praktikum</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/mahasiswa/">Home</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
